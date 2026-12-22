@@ -52,7 +52,7 @@ SKIN = """
 [data-testid="stToolbar"],[data-testid="stDecoration"],[data-testid="stStatusWidget"],
 #MainMenu,footer{display:none !important;}
 [data-testid="stHeaderActionElements"],h1 a,h2 a,h3 a,h4 a{display:none !important;}
-[data-testid="stMainBlockContainer"]{max-width:1120px;padding-top:2.5rem;padding-bottom:6.5rem;}
+[data-testid="stMainBlockContainer"]{max-width:1120px;padding-top:2.5rem;padding-bottom:8rem;}
 ::-webkit-scrollbar{width:10px;height:10px;}
 ::-webkit-scrollbar-thumb{background:#2a3d5c;border-radius:6px;}
 ::-webkit-scrollbar-track{background:transparent;}
@@ -104,6 +104,10 @@ p,li,span{color:var(--text);}
   border-color:var(--accent);background:rgba(79,140,255,.16);color:#fff;
 }
 .stButton>button:disabled{opacity:.42;}
+.stButton>button p{
+  white-space:normal !important;overflow:visible !important;
+  text-overflow:clip !important;font-size:12.5px;line-height:1.3;
+}
 .stButton>button[kind="primary"],[data-testid="stBaseButton-primary"]{
   background:linear-gradient(135deg,#3f7bf0,#2c5ed4) !important;
   border:1px solid rgba(79,140,255,.85) !important;color:#fff !important;
@@ -181,6 +185,7 @@ code,[data-testid="stCode"]{font-family:ui-monospace,SFMono-Regular,Consolas,mon
 }
 [data-testid="stRadio"] div[role="radiogroup"] label p{font-size:12.5px;}
 [data-testid="stRadio"] div[role="radiogroup"] label > div:first-child{display:none;}
+[data-testid="stRadio"] div[role="radiogroup"] label > :first-child:not([data-testid="stMarkdownContainer"]){display:none;}
 
 /* 输入框 */
 [data-testid="stChatInput"]{
