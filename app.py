@@ -56,20 +56,24 @@ SKIN = """
 [data-testid="stHeaderActionElements"],h1 a,h2 a,h3 a,h4 a{display:none !important;}
 /* 侧栏始终展开（和原版一致）：收起后会找不到展开入口，所以干脆不给收起 */
 [data-testid="stSidebarCollapseButton"]{display:none !important;}
-/* 万一处于收起状态，左上角仍有可点的展开按钮 */
-[data-testid="stExpandSidebarButton"],[data-testid="stSidebarCollapsedControl"]{
+/* 万一处于收起状态，左上角才出现可点的展开按钮（展开时不许留空壳） */
+[data-testid="stExpandSidebarButton"],[data-testid="stSidebarCollapsedControl"]{display:none !important;}
+body:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stExpandSidebarButton"],
+body:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stSidebarCollapsedControl"]{
   display:flex !important;position:fixed !important;
   top:10px !important;left:12px !important;
   width:36px !important;height:36px !important;
   align-items:center !important;justify-content:center !important;
-  background:rgba(79,140,255,.16) !important;
-  border:1px solid #22344f !important;border-radius:10px !important;
+  background:rgba(79,140,255,.20) !important;
+  border:1px solid #2c4870 !important;border-radius:10px !important;
   z-index:1000000 !important;cursor:pointer;backdrop-filter:blur(6px);
 }
-[data-testid="stExpandSidebarButton"]:hover,[data-testid="stSidebarCollapsedControl"]:hover{
-  background:rgba(79,140,255,.30) !important;border-color:#4f8cff !important;
+body:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stExpandSidebarButton"]:hover,
+body:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stSidebarCollapsedControl"]:hover{
+  background:rgba(79,140,255,.34) !important;border-color:var(--accent) !important;
 }
-[data-testid="stExpandSidebarButton"] svg,[data-testid="stSidebarCollapsedControl"] svg{
+body:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stExpandSidebarButton"] svg,
+body:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stSidebarCollapsedControl"] svg{
   fill:#cfe0ff !important;color:#cfe0ff !important;width:18px !important;height:18px !important;
 }
 [data-testid="stMainBlockContainer"]{max-width:1120px;padding-top:2.5rem;padding-bottom:8rem;}
@@ -89,6 +93,7 @@ p,li,span{color:var(--text);}
 }
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.3rem;}
 [data-testid="stSidebar"] hr{border-color:var(--line);margin:.7rem 0;}
+[data-testid="stSidebar"] [data-testid="stSidebarHeader"]{height:.6rem !important;min-height:0 !important;padding:0 !important;}
 [data-testid="stSidebar"] p{font-size:12px;}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
 [data-testid="stSidebar"] small{font-size:11px;color:var(--muted);line-height:1.45;}
