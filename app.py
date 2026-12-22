@@ -210,7 +210,8 @@ code,[data-testid="stCode"]{font-family:ui-monospace,SFMono-Regular,Consolas,mon
 }
 [data-testid="stRadio"] div[role="radiogroup"] label p{font-size:12.5px;}
 [data-testid="stRadio"] div[role="radiogroup"] label > div:first-child{display:none;}
-[data-testid="stRadio"] div[role="radiogroup"] label > :first-child:not([data-testid="stMarkdownContainer"]){display:none;}
+[data-testid="stRadio"] div[role="radiogroup"] label > :first-child:not(p):not(:has(p)){display:none !important;}
+[data-testid="stRadio"] div[role="radiogroup"] label > :first-child:not([data-testid="stMarkdownContainer"]):not(p):not(:has(p)){display:none !important;}
 
 /* 输入框 */
 [data-testid="stChatInput"]{
