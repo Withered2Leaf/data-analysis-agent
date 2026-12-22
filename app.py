@@ -48,10 +48,30 @@ SKIN = """
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
 }
-[data-testid="stHeader"]{background:transparent;height:0;}
-[data-testid="stToolbar"],[data-testid="stDecoration"],[data-testid="stStatusWidget"],
-#MainMenu,footer{display:none !important;}
+[data-testid="stHeader"]{background:transparent;height:auto;min-height:2.75rem;}
+[data-testid="stDecoration"],[data-testid="stStatusWidget"],#MainMenu,footer{display:none !important;}
+/* toolbar 不能整体 display:none，否则里面的「展开侧栏」按钮会变成 0 尺寸点不到 */
+[data-testid="stToolbar"]{display:flex !important;background:transparent !important;}
+[data-testid="toolbarItem"]{display:none !important;}
 [data-testid="stHeaderActionElements"],h1 a,h2 a,h3 a,h4 a{display:none !important;}
+/* 侧栏始终展开（和原版一致）：收起后会找不到展开入口，所以干脆不给收起 */
+[data-testid="stSidebarCollapseButton"]{display:none !important;}
+/* 万一处于收起状态，左上角仍有可点的展开按钮 */
+[data-testid="stExpandSidebarButton"],[data-testid="stSidebarCollapsedControl"]{
+  display:flex !important;position:fixed !important;
+  top:10px !important;left:12px !important;
+  width:36px !important;height:36px !important;
+  align-items:center !important;justify-content:center !important;
+  background:rgba(79,140,255,.16) !important;
+  border:1px solid #22344f !important;border-radius:10px !important;
+  z-index:1000000 !important;cursor:pointer;backdrop-filter:blur(6px);
+}
+[data-testid="stExpandSidebarButton"]:hover,[data-testid="stSidebarCollapsedControl"]:hover{
+  background:rgba(79,140,255,.30) !important;border-color:#4f8cff !important;
+}
+[data-testid="stExpandSidebarButton"] svg,[data-testid="stSidebarCollapsedControl"] svg{
+  fill:#cfe0ff !important;color:#cfe0ff !important;width:18px !important;height:18px !important;
+}
 [data-testid="stMainBlockContainer"]{max-width:1120px;padding-top:2.5rem;padding-bottom:8rem;}
 ::-webkit-scrollbar{width:10px;height:10px;}
 ::-webkit-scrollbar-thumb{background:#2a3d5c;border-radius:6px;}
