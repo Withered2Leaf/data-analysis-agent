@@ -8,5 +8,8 @@ textColor = "#e6edf7"
 [server]
 headless = true
 
+[client]
+toolbarMode = "minimal"
+
 [browser]
 gatherUsageStats = false
